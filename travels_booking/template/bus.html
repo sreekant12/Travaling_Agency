@@ -2,628 +2,1035 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TravelGo | Bus Booking</title>
 
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/bus.css'%}">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
+    <title>TravelGo | bus Booking</title>
+
+    
 </head>
 
 <body>
 
-<header>
-    <div class="logo">TravelGo.</div>
-    <a href="/">Home</a>
-</header>
+    <!-- HEADER -->
 
-<!-- BUS LIST PAGE -->
+    <header>
 
-<main id="busListPage">
+        <div class="logo">TravelGo.</div>
 
-<section class="heading">
-    <h1>Choose Your Perfect Bus</h1>
-    <p>Explore our available buses and enjoy your journey.</p>
-</section>
+        <a href="/">🏠 Home</a>
 
-<div class="bus-grid">
+    </header>
 
-{% for bus in data %}
 
-<div class="bus-card">
+    <main>
 
-    <div class="bus-image">
-        {% if bus.front_photo %}
-            <img src="{{ bus.front_photo.url }}" alt="{{ bus.bus_company }}">
-        {% else %}
-            <div class="image-placeholder">Bus image not available</div>
-        {% endif %}
-    </div>
+        <!-- bus LIST PAGE -->
 
-    <div class="bus-details">
+        <div id="busListPage">
 
-        <h3>{{ bus.bus_company }}</h3>
+            <section class="heading">
 
-        <p class="bus-number">
-            Registration: {{ bus.bus_number }}
-        </p>
+                <h1>Choose Your Perfect bus</h1>
 
-        <div class="specs">
-            <div class="spec">👥 {{ bus.seats }} Seats</div>
-            <div class="spec">❄️ {{ bus.couch_type }}</div>
-            <div class="spec">🧳 {{ bus.luggage }} Luggage</div>
-            <div class="spec">💺 {{ bus.seat_type }} Seats</div>
-            <div class="spec">📺 {{ bus.Entertainment }}</div>
+                <p>
+                    Explore our available buss and enjoy your journey.
+                </p>
+
+            </section>
+
+
+            <div class="bus-grid">
+
+                {% for bus in data %}
+
+                <div class="bus-busd">
+
+                    <!-- bus IMAGE -->
+
+                    <div class="bus-image">
+
+                        {% if bus.front_photo %}
+
+                        <img
+                            src="{{ bus.front_photo.url }}"
+                            alt="{{ bus.bus_company }}"
+                            loading="lazy"
+                        >
+
+                        {% else %}
+
+                        <div class="image-placeholder">
+
+                            bus image not available
+
+                        </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- bus DETAILS -->
+
+                    <div class="bus-details">
+
+                        <h3>{{ bus.bus_company }}</h3>
+
+                        <p class="bus-number">
+
+                            Registration: {{ bus.bus_number }}
+
+                        </p>
+
+
+                        <div class="specs">
+
+                            <div>
+                                👥 {{ bus.seats }} Seats
+                            </div>
+
+                            <div>
+                                ❄️ {{ bus.couch_type }}
+                            </div>
+
+                            <div>
+                                🧳 {{ bus.luggage }} Luggage
+                            </div>
+
+                            <div>
+                                💺 {{ bus.seat_type }} Seats
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOOK bus BUTTON -->
+
+                        <button
+                            type="button"
+                            class="select-btn"
+                            onclick="openbusPopup(this)"
+
+                            data-bus-id="{{ bus.pk }}"
+
+                            data-company="{{ bus.bus_company|default:'' }}"
+
+                            data-number="{{ bus.bus_number|default:'' }}"
+
+                            data-seats="{{ bus.seats|default:'' }}"
+
+                            data-ac="{{ bus.couch_type|default:'' }}"
+
+                            data-luggage="{{ bus.luggage|default:'' }}"
+
+                            data-seat="{{ bus.seat_type|default:'' }}"
+
+                            data-front="{% if bus.front_photo %}{{ bus.front_photo.url }}{% endif %}"
+
+                            data-back="{% if bus.back_photo %}{{ bus.back_photo.url }}{% endif %}"
+
+                            data-left="{% if bus.left_photo %}{{ bus.left_photo.url }}{% endif %}"
+
+                            data-right="{% if bus.right_photo %}{{ bus.right_photo.url }}{% endif %}"
+
+                            data-driver="{{ bus.driver_name.name|default:'' }}"
+
+                            data-experience="{{ bus.driver_name.experience|default:'' }}"
+
+                            data-phone="{{ bus.driver_name.phone|default:'' }}"
+
+                            data-driver-photo="{% if bus.driver_name and bus.driver_name.photo %}{{ bus.driver_name.photo.url }}{% endif %}"
+                        >
+
+                            Book bus
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p class="empty-message">
+
+                    No active buss are currently available.
+
+                </p>
+
+                {% endfor %}
+
+            </div>
+
         </div>
 
-        <button
-            type="button"
-            class="select-btn"
-            onclick="openbusPopup(this)"
 
-            data-company="{{ bus.bus_company|default:'' }}"
-            data-number="{{ bus.bus_number|default:'' }}"
-            data-seats="{{ bus.seats|default:'' }}"
-            data-ac="{{ bus.couch_type|default:'' }}"
-            data-luggage="{{ bus.luggage|default:'' }}"
-            data-seat="{{ bus.seat_type|default:'' }}"
-            data-entertainment="{{ bus.Entertainment|default:'' }}"
+        <!-- bus DETAILS POPUP -->
 
-            data-front="{% if bus.front_photo %}{{ bus.front_photo.url }}{% endif %}"
-            data-back="{% if bus.back_photo %}{{ bus.back_photo.url }}{% endif %}"
-            data-left="{% if bus.left_photo %}{{ bus.left_photo.url }}{% endif %}"
-            data-right="{% if bus.right_photo %}{{ bus.right_photo.url }}{% endif %}"
+        <div class="popup-overlay" id="busPopup">
 
-            data-primary-name="{{ bus.primary_driver.name|default:'' }}"
-            data-primary-experience="{{ bus.primary_driver.experience|default:'' }}"
-            data-primary-phone="{{ bus.primary_driver.phone|default:'' }}"
-            data-primary-photo="{% if bus.primary_driver and bus.primary_driver.photo %}{{ bus.primary_driver.photo.url }}{% endif %}"
+            <div class="popup-container"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="popupCompany">
 
-            data-secondary-name="{{ bus.secondary_driver.name|default:'' }}"
-            data-secondary-experience="{{ bus.secondary_driver.experience|default:'' }}"
-            data-secondary-phone="{{ bus.secondary_driver.phone|default:'' }}"
-            data-secondary-photo="{% if bus.secondary_driver and bus.secondary_driver.photo %}{{ bus.secondary_driver.photo.url }}{% endif %}"
+                <button
+                    type="button"
+                    class="close-popup"
+                    onclick="closebusPopup()"
+                    aria-label="Close popup"
+                >
+
+                    &times;
+
+                </button>
+
+
+                <h2 class="popup-title" id="popupCompany"></h2>
+
+                <p class="popup-number" id="popupNumber"></p>
+
+
+                <!-- bus PHOTOS -->
+
+                <h3>bus Photos - Four Side View</h3>
+
+                <div class="photo-gallery">
+
+                    <div>
+
+                        <img id="frontImg" alt="Front View">
+
+                        <p>Front View</p>
+
+                    </div>
+
+                    <div>
+
+                        <img id="backImg" alt="Back View">
+
+                        <p>Back View</p>
+
+                    </div>
+
+                    <div>
+
+                        <img id="leftImg" alt="Left View">
+
+                        <p>Left View</p>
+
+                    </div>
+
+                    <div>
+
+                        <img id="rightImg" alt="Right View">
+
+                        <p>Right View</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- bus SPECIFICATIONS -->
+
+                <h3>bus Specifications</h3>
+
+                <div class="popup-specs">
+
+                    <p id="popupSeats"></p>
+
+                    <p id="popupAC"></p>
+
+                    <p id="popupLuggage"></p>
+
+                    <p id="popupSeatType"></p>
+
+                </div>
+
+
+                <!-- DRIVER INFORMATION -->
+
+                <h3>Driver Information</h3>
+
+                <div class="driver-info">
+
+                    <img
+                        id="driverPhoto"
+                        class="driver-photo"
+                        src="{% static 'images/default-driver.jpg' %}"
+                        alt="Driver Photo"
+                    >
+
+                    <div>
+
+                        <h4 id="driverName"></h4>
+
+                        <p id="driverExperience"></p>
+
+                        <p id="driverPhone"></p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+                    type="button"
+                    class="register-btn"
+                    id="registerButton"
+                >
+
+                    Register
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASSENGER REGISTRATION -->
+
+        <!-- DJANGO ERROR STATUS IS PASSED THROUGH DATA ATTRIBUTE -->
+
+        <section
+            id="registrationPage"
+            data-has-errors="{{ form.errors|yesno:'true,false' }}"
         >
-            Book Bus
-        </button>
 
-    </div>
-</div>
+            <div class="registration-container">
 
-{% empty %}
+                <h2>Passenger Registration</h2>
 
-<p style="grid-column:1/-1;text-align:center;padding:40px;background:white;">
-    No active buses are currently available.
-</p>
+                <p class="subtitle">
 
-{% endfor %}
+                    Complete your details to book your bus.
 
-</div>
-</main>
+                </p>
 
-<!-- BUS DETAILS POPUP -->
 
-<div class="popup-overlay" id="busPopup">
+                <!-- DISPLAY DJANGO FORM ERRORS -->
 
-<div class="popup-container">
+                {% if form.errors %}
 
-<button class="close-popup" type="button" onclick="closebusPopup()">×</button>
+                <div class="error-message">
 
-<h2 class="popup-title" id="popupCompany"></h2>
-<p id="popupNumber"></p>
+                    <strong>Please correct these errors:</strong>
 
-<h3>Bus Photos - Four Side View</h3>
+                    {{ form.non_field_errors }}
 
-<div class="photo-gallery">
-    <div><img id="frontImg" alt="Front View"><p>Front View</p></div>
-    <div><img id="backImg" alt="Back View"><p>Back View</p></div>
-    <div><img id="leftImg" alt="Left View"><p>Left View</p></div>
-    <div><img id="rightImg" alt="Right View"><p>Right View</p></div>
-</div>
+                    <ul>
 
-<h3>Bus Specifications</h3>
+                        {% for field in form %}
 
-<div class="popup-specs">
-    <p id="popupSeats"></p>
-    <p id="popupAC"></p>
-    <p id="popupLuggage"></p>
-    <p id="popupSeatType"></p>
-    <p id="popupEntertainment"></p>
-</div>
+                            {% for error in field.errors %}
 
-<h3>Driver Information</h3>
+                            <li>
 
-<div class="driver-grid">
+                                {{ field.label }}: {{ error }}
 
-    <div class="driver-info">
-        <div>
-            <span class="driver-label">Primary Driver</span>
-            <img id="primaryDriverPhoto" class="driver-photo"
-                 src="{% static 'images/default-driver.jpg' %}"
-                 alt="Primary Driver">
-        </div>
+                            </li>
 
-        <div>
-            <h4 id="primaryDriverName">Not Available</h4>
-            <p id="primaryDriverExperience"></p>
-            <p id="primaryDriverPhone"></p>
-        </div>
-    </div>
+                            {% endfor %}
 
-    <div class="driver-info">
-        <div>
-            <span class="driver-label">Secondary Driver</span>
-            <img id="secondaryDriverPhoto" class="driver-photo"
-                 src="{% static 'images/default-driver.jpg' %}"
-                 alt="Secondary Driver">
-        </div>
+                        {% endfor %}
 
-        <div>
-            <h4 id="secondaryDriverName">Not Available</h4>
-            <p id="secondaryDriverExperience"></p>
-            <p id="secondaryDriverPhone"></p>
-        </div>
-    </div>
+                    </ul>
 
-</div>
+                </div>
 
-<button type="button" class="register-btn" onclick="openRegistration()">
-    Register
-</button>
+                {% endif %}
 
-</div>
-</div>
 
-<!-- PASSENGER REGISTRATION PAGE -->
+                <!-- BOOKING FORM -->
 
-<section id="registrationPage">
+                <form
+                    method="POST"
+                    action="{% url 'bus_Booking' %}"
+                    id="bookingForm"
+                >
 
-<h1>Passenger Registration</h1>
-<p class="subtitle">Complete your details to confirm your bus booking.</p>
+                    {% csrf_token %}
 
-<form method="POST" action="{% url 'Bus_Booking' %}" id="bookingForm">
 
-{% csrf_token %}
+                    <!-- SELECTED bus FOREIGN KEY -->
 
-<h3 class="section-title">Selected Bus Details</h3>
+                    <input
+                        type="hidden"
+                        name="bus"
+                        id="selectedbusId"
+                        value="{{ form.bus.value|default_if_none:'' }}"
+                    >
 
-<div class="form-grid">
 
-    <div class="form-group full">
-        <label>Bus Registration Number</label>
-        <input type="text" name="bus_number" id="selectedBusNumber"
-               readonly required>
-    </div>
+                    <div class="form-grid">
 
-</div>
 
-<h3 class="section-title">Passenger Details</h3>
+                        <!-- bus REGISTRATION NUMBER -->
 
-<div class="form-grid">
+                        <div class="form-group full">
 
-    <div class="form-group full">
-        <label>Full Name</label>
-        <input type="text" name="full_name" maxlength="100"
-               placeholder="Enter your full name" required>
-    </div>
+                            <label for="selectedbusNumber">
 
-    <div class="form-group full">
-        <label>whats_app Number</label>
+                                Selected bus Registration Number
 
-        <div class="whats_app-row">
-            <input type="tel" id="whats_app" name="whats_app"
-                   placeholder="10-digit whats_app number"
-                   pattern="[6-9][0-9]{9}"
-                   maxlength="10" inputmode="numeric" required>
+                            </label>
 
-            <button type="button" class="small-btn" id="sendOtpBtn"
-                    onclick="sendOTP()">Send OTP</button>
-        </div>
+                            <input
+                                type="text"
+                                id="selectedbusNumber"
+                                placeholder="Selected bus number"
+                                readonly
+                            >
 
-        <div id="otpMessage" class="message"></div>
-    </div>
+                        </div>
 
-    <div class="form-group full">
-        <label>Enter OTP</label>
 
-        <div class="otp-row">
-            <input type="text" id="otp" placeholder="Enter 6-digit OTP"
-                   maxlength="6" inputmode="numeric">
+                        <!-- FULL NAME -->
 
-            <button type="button" class="verify-btn" id="verifyBtn"
-                    onclick="verifyOTP()">Verify OTP</button>
-        </div>
+                        <div class="form-group">
 
-        <div id="verifyMessage" class="message"></div>
-    </div>
+                            <label for="Full_Name">
 
-    <div class="form-group full">
-        <label>Gmail Address</label>
-        <input type="email" name="email"
-               placeholder="example@gmail.com" maxlength="254" required>
-    </div>
+                                Full Name
 
-</div>
+                            </label>
 
-<h3 class="section-title">Travel Dates</h3>
+                            <input
+                                type="text"
+                                name="Full_Name"
+                                id="Full_Name"
+                                value="{{ form.Full_Name.value|default_if_none:'' }}"
+                                placeholder="Enter full name"
+                                maxlength="45"
+                                autocomplete="name"
+                                required
+                            >
 
-<div class="form-grid">
+                        </div>
 
-    <div class="form-group">
-        <label>Pickup Date</label>
-        <input type="date" name="pickup_date" id="pickupDate"
-               min="{{ today }}" required>
-    </div>
 
-    <div class="form-group">
-        <label>Drop Date</label>
-        <input type="date" name="drop_date" id="dropDate"
-               min="{{ today }}" required>
-    </div>
+                        <!-- MOBILE NUMBER -->
 
-</div>
+                        <div class="form-group">
 
-<h3 class="section-title">Pickup Location</h3>
+                            <label for="Mobile_Number">
 
-<div class="form-grid">
+                                Mobile Number
 
-    <div class="form-group full">
-        <label>Landmark</label>
-        <input type="text" name="pickup_landmark"
-               placeholder="Enter nearby landmark" maxlength="200" required>
-    </div>
+                            </label>
 
-    <div class="form-group full">
-        <label>Village / City</label>
-        <input type="text" name="pickup_city"
-               placeholder="Enter village or city" maxlength="100" required>
-    </div>
+                            <input
+                                type="tel"
+                                name="Mobile_Number"
+                                id="Mobile_Number"
+                                value="{{ form.Mobile_Number.value|default_if_none:'' }}"
+                                placeholder="Enter 10 digit mobile number"
+                                pattern="[6-9][0-9]{9}"
+                                maxlength="10"
+                                inputmode="numeric"
+                                autocomplete="tel-national"
+                                title="Enter a valid 10-digit mobile number"
+                                required
+                            >
 
-    <div class="form-group">
-        <label>PIN Code</label>
-        <input type="text" name="pickup_pincode"
-               pattern="[0-9]{6}" maxlength="6"
-               placeholder="6-digit PIN code" inputmode="numeric" required>
-    </div>
+                        </div>
 
-    <div class="form-group">
-        <label>State</label>
-        <input type="text" name="pickup_state"
-               placeholder="Enter state" maxlength="100" required>
-    </div>
 
-</div>
+                        <!-- GMAIL ADDRESS -->
 
-<button type="submit" class="submit-btn">
-    Confirm Bus Booking
-</button>
+                        <div class="form-group full">
 
-<button type="button" class="back-btn" onclick="backToBuses()">
-    Back to Bus List
-</button>
+                            <label for="Gmail_Address">
 
-</form>
-</section>
+                                Gmail Address
 
-<!-- SUCCESS PAGE -->
+                            </label>
 
-<section id="successPage">
-    <h1>✓ Booking Submitted!</h1>
-    <p>Your passenger details have been successfully saved.</p>
-    <p>Thank you for choosing TravelGo.</p>
-    <button class="submit-btn" onclick="backToBuses()">Back to Buses</button>
-</section>
+                            <input
+                                type="email"
+                                name="Gmail_Address"
+                                id="Gmail_Address"
+                                value="{{ form.Gmail_Address.value|default_if_none:'' }}"
+                                placeholder="Enter Gmail address"
+                                maxlength="50"
+                                autocomplete="email"
+                                required
+                            >
 
-<footer>
-    © 2026 TravelGo | Your Journey, Our Responsibility
-</footer>
+                        </div>
 
-<script>
 
-// CURRENT SELECTED BUS
-let selectedBus = {};
-let otpVerified = false;
-let otpRequestedwhats_app = "";
+                        <!-- PICKUP DATE -->
 
-// IMAGE HANDLING
-function setImage(id, url, fallback = false) {
+                        <div class="form-group full">
 
-    const img = document.getElementById(id);
+                            <label for="pickupDate">
 
-    img.onerror = function() {
-        img.onerror = null;
+                                Pickup Date
 
-        if (fallback) {
-            img.src = "{% static 'images/default-driver.jpg' %}";
-        } else {
-            img.style.display = "none";
+                            </label>
+
+                            <input
+                                type="date"
+                                name="Pickup_Date"
+                                id="pickupDate"
+                                value="{{ form.Pickup_Date.value|default_if_none:'' }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PICKUP LANDMARK -->
+
+                        <div class="form-group full">
+
+                            <label for="Landmark">
+
+                                Pickup Landmark
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="Landmark"
+                                id="Landmark"
+                                value="{{ form.Landmark.value|default_if_none:'' }}"
+                                placeholder="Enter nearby landmark"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- VILLAGE / CITY -->
+
+                        <div class="form-group">
+
+                            <label for="Village_City">
+
+                                Village / City
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="Village_City"
+                                id="Village_City"
+                                value="{{ form.Village_City.value|default_if_none:'' }}"
+                                placeholder="Enter village or city"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- PINCODE -->
+
+                        <div class="form-group">
+
+                            <label for="PIN_Code">
+
+                                Pincode
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="PIN_Code"
+                                id="PIN_Code"
+                                value="{{ form.PIN_Code.value|default_if_none:'' }}"
+                                placeholder="Enter 6 digit pincode"
+                                pattern="[0-9]{6}"
+                                maxlength="6"
+                                inputmode="numeric"
+                                autocomplete="postal-code"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- STATE -->
+
+                        <div class="form-group full">
+
+                            <label for="State">
+
+                                State
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="State"
+                                id="State"
+                                value="{{ form.State.value|default_if_none:'' }}"
+                                placeholder="Enter state"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT BOOKING -->
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                        id="submitButton"
+                    >
+
+                        Submit Booking
+
+                    </button>
+
+
+                    <!-- BACK BUTTON -->
+
+                    <button
+                        type="button"
+                        class="back-btn"
+                        onclick="backTobuss()"
+                    >
+
+                        Back to buss
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        &copy; 2026 TravelGo |
+        Your Journey, Our Responsibility
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const busListPage =
+            document.getElementById("busListPage");
+
+        const registrationPage =
+            document.getElementById("registrationPage");
+
+        const busPopup =
+            document.getElementById("busPopup");
+
+        const bookingForm =
+            document.getElementById("bookingForm");
+
+        const selectedbusId =
+            document.getElementById("selectedbusId");
+
+        const selectedbusNumber =
+            document.getElementById("selectedbusNumber");
+
+        const mobileInput =
+            document.getElementById("Mobile_Number");
+
+        const pinInput =
+            document.getElementById("PIN_Code");
+
+        const pickupDate =
+            document.getElementById("pickupDate");
+
+        const submitButton =
+            document.getElementById("submitButton");
+
+        const defaultDriverPhoto =
+            "{% static 'images/default-driver.jpg' %}";
+
+
+        /* IMAGE DISPLAY FUNCTION */
+
+        function setImage(imageId, imageUrl) {
+
+            const img = document.getElementById(imageId);
+
+            if (!img) {
+                return;
+            }
+
+            if (imageUrl) {
+
+                img.onerror = function () {
+
+                    img.style.display = "none";
+
+                };
+
+                img.style.display = "block";
+
+                img.src = imageUrl;
+
+            } else {
+
+                img.removeAttribute("src");
+
+                img.style.display = "none";
+
+            }
+
         }
-    };
 
-    if (url) {
-        img.src = url;
-        img.style.display = "block";
-    } else if (fallback) {
-        img.src = "{% static 'images/default-driver.jpg' %}";
-        img.style.display = "block";
-    } else {
-        img.removeAttribute("src");
-        img.style.display = "none";
-    }
-}
 
-// OPEN BUS POPUP
-function openbusPopup(button) {
+        /* OPEN bus DETAILS POPUP */
 
-    const d = button.dataset;
-    selectedBus = {...d};
+        function openbusPopup(button) {
 
-    document.getElementById("popupCompany").textContent =
-        d.company || "Bus Details";
+            const data = button.dataset;
 
-    document.getElementById("popupNumber").textContent =
-        "Registration: " + (d.number || "Not available");
 
-    setImage("frontImg", d.front);
-    setImage("backImg", d.back);
-    setImage("leftImg", d.left);
-    setImage("rightImg", d.right);
+            // bus company and number
 
-    document.getElementById("popupSeats").textContent =
-        "👥 " + (d.seats || "N/A") + " Seats";
+            document.getElementById("popupCompany").textContent =
+                data.company || "bus Details";
 
-    document.getElementById("popupAC").textContent =
-        "❄️ " + (d.ac || "N/A");
+            document.getElementById("popupNumber").textContent =
+                "Registration: " + (data.number || "N/A");
 
-    document.getElementById("popupLuggage").textContent =
-        "🧳 " + (d.luggage || "N/A") + " Luggage";
 
-    document.getElementById("popupSeatType").textContent =
-        "💺 " + (d.seat || "N/A") + " Seats";
+            // bus photos
 
-    document.getElementById("popupEntertainment").textContent =
-        "📺 " + (d.entertainment || "N/A") + " Entertainment";
+            setImage("frontImg", data.front);
 
-    document.getElementById("primaryDriverName").textContent =
-        d.primaryName || "Not Available";
+            setImage("backImg", data.back);
 
-    document.getElementById("primaryDriverExperience").textContent =
-        "Experience: " + (d.primaryExperience || "Not Provided");
+            setImage("leftImg", data.left);
 
-    document.getElementById("primaryDriverPhone").textContent =
-        "Phone: " + ('+91 XXXXX XXXXX' || "Not Provided");
+            setImage("rightImg", data.right);
 
-    setImage("primaryDriverPhoto", d.primaryPhoto, true);
 
-    document.getElementById("secondaryDriverName").textContent =
-        d.secondaryName || "Not Available";
+            // bus specifications
 
-    document.getElementById("secondaryDriverExperience").textContent =
-        "Experience: " + (d.secondaryExperience || "Not Provided");
+            document.getElementById("popupSeats").textContent =
+                "👥 Seats: " + (data.seats || "N/A");
 
-    document.getElementById("secondaryDriverPhone").textContent =
-        "Phone: " + ('+91 XXXXX XXXXX' || "Not Provided");
+            document.getElementById("popupAC").textContent =
+                "❄️ AC Type: " + (data.ac || "N/A");
 
-    setImage("secondaryDriverPhoto", d.secondaryPhoto, true);
+            document.getElementById("popupLuggage").textContent =
+                "🧳 Luggage: " + (data.luggage || "N/A");
 
-    document.getElementById("busPopup").style.display = "flex";
-    document.body.style.overflow = "hidden";
-}
+            document.getElementById("popupSeatType").textContent =
+                "💺 Seat Type: " + (data.seat || "N/A");
 
-// CLOSE POPUP
-function closebusPopup() {
-    document.getElementById("busPopup").style.display = "none";
-    document.body.style.overflow = "auto";
-}
 
-// OPEN REGISTRATION ON SAME PAGE
-function openRegistration() {
+            // Driver details
 
-    document.getElementById("selectedBusNumber").value =
-        selectedBus.number || "";
+            document.getElementById("driverName").textContent =
+                data.driver || "Driver details not available";
 
-    document.getElementById("busPopup").style.display = "none";
-    document.getElementById("busListPage").style.display = "none";
-    document.getElementById("registrationPage").style.display = "block";
+            document.getElementById("driverExperience").textContent =
+                "Experience: " + (data.experience || "N/A");
 
-    document.body.style.overflow = "auto";
-    window.scrollTo(0, 0);
-}
+            document.getElementById("driverPhone").textContent =
+                "Phone: " + (data.phone || "N/A");
 
-// BACK TO BUS LIST
-function backToBuses() {
 
-    document.getElementById("registrationPage").style.display = "none";
-    document.getElementById("successPage").style.display = "none";
-    document.getElementById("busListPage").style.display = "block";
+            // Driver photo
 
-    window.scrollTo(0, 0);
-}
-
-// CSRF TOKEN
-function getCookie(name) {
-
-    let value = null;
-
-    document.cookie.split(";").forEach(cookie => {
-        cookie = cookie.trim();
-
-        if (cookie.startsWith(name + "=")) {
-            value = decodeURIComponent(
-                cookie.substring(name.length + 1)
+            setImage(
+                "driverPhoto",
+                data.driverPhoto || defaultDriverPhoto
             );
+
+
+            // Register button
+
+            document.getElementById("registerButton").onclick =
+                function () {
+
+                    if (!data.busId) {
+
+                        alert("bus ID is not available.");
+
+                        return;
+
+                    }
+
+                    selectedbusId.value = data.busId;
+
+                    selectedbusNumber.value = data.number || "";
+
+                    closebusPopup();
+
+                    showRegistration();
+
+                };
+
+
+            // Display popup
+
+            busPopup.style.display = "flex";
+
+            document.body.style.overflow = "hidden";
+
         }
-    });
 
-    return value;
-}
 
-// POST REQUEST
-async function postData(url, data) {
+        /* CLOSE POPUP */
 
-    const response = await fetch(url, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            "X-CSRFToken": getCookie("csrftoken")
-        },
-        body: new URLSearchParams(data)
-    });
+        function closebusPopup() {
 
-    const result = await response.json();
+            busPopup.style.display = "none";
 
-    if (!response.ok) {
-        throw new Error(result.message || "Request failed.");
-    }
+            document.body.style.overflow = "auto";
 
-    return result;
-}
+        }
 
-// SEND OTP
-async function sendOTP() {
 
-    const whats_app = document.getElementById("whats_app").value.trim();
-    const message = document.getElementById("otpMessage");
-    const button = document.getElementById("sendOtpBtn");
+        /* SHOW REGISTRATION */
 
-    if (!/^[6-9][0-9]{9}$/.test(whats_app)) {
-        message.textContent = "Enter a valid 10-digit whats_app number.";
-        message.className = "message error";
-        return;
-    }
+        function showRegistration() {
 
-    button.disabled = true;
-    message.textContent = "Sending OTP...";
+            busListPage.style.display = "none";
 
-    try {
+            registrationPage.style.display = "block";
 
-        const result = await postData(
-            "{% url 'send_bus_otp' %}",
-            {whats_app: whats_app}
-        );
+            window.scrollTo(0, 0);
 
-        otpRequestedwhats_app = whats_app;
-        otpVerified = false;
+        }
 
-        message.textContent = result.message;
-        message.className = "message success";
 
-    } catch(error) {
+        /* BACK TO bus LIST */
 
-        message.textContent = error.message;
-        message.className = "message error";
+        function backTobuss() {
 
-    } finally {
-        button.disabled = false;
-    }
-}
+            registrationPage.style.display = "none";
 
-// VERIFY OTP
-async function verifyOTP() {
+            busListPage.style.display = "block";
 
-    const whats_app = document.getElementById("whats_app").value.trim();
-    const otp = document.getElementById("otp").value.trim();
+            window.scrollTo(0, 0);
 
-    const message = document.getElementById("verifyMessage");
-    const button = document.getElementById("verifyBtn");
+        }
 
-    if (whats_app !== otpRequestedwhats_app) {
-        message.textContent = "Send a new OTP for this whats_app number.";
-        message.className = "message error";
-        return;
-    }
 
-    if (!/^[0-9]{6}$/.test(otp)) {
-        message.textContent = "Enter a valid 6-digit OTP.";
-        message.className = "message error";
-        return;
-    }
+        /* CLOSE POPUP WHEN CLICKING OUTSIDE */
 
-    button.disabled = true;
+        busPopup.addEventListener("click", function (event) {
 
-    try {
+            if (event.target === busPopup) {
 
-        const result = await postData(
-            "{% url 'verify_bus_otp' %}",
-            {whats_app: whats_app, otp: otp}
-        );
+                closebusPopup();
 
-        otpVerified = true;
+            }
 
-        message.textContent = result.message;
-        message.className = "message success";
+        });
 
-    } catch(error) {
 
-        otpVerified = false;
-        message.textContent = error.message;
-        message.className = "message error";
+        /* CLOSE POPUP USING ESCAPE KEY */
 
-    } finally {
-        button.disabled = false;
-    }
-}
+        document.addEventListener("keydown", function (event) {
 
-// whats_app CHANGE
-document.getElementById("whats_app").addEventListener("input", function() {
+            if (event.key === "Escape") {
 
-    otpVerified = false;
-    otpRequestedwhats_app = "";
+                closebusPopup();
 
-    document.getElementById("verifyMessage").textContent = "";
-    document.getElementById("otpMessage").textContent =
-        "whats_app changed. Send OTP again.";
+            }
 
-    document.getElementById("otpMessage").className = "message error";
-});
+        });
 
-// DATE VALIDATION
-const pickupInput = document.getElementById("pickupDate");
-const dropInput = document.getElementById("dropDate");
 
-pickupInput.addEventListener("change", function() {
-    dropInput.min = pickupInput.value;
+        /* PICKUP DATE VALIDATION */
 
-    if (dropInput.value && dropInput.value < pickupInput.value) {
-        dropInput.value = "";
-    }
-});
+        const today = new Date();
 
-// FORM SUBMISSION
-document.getElementById("bookingForm").addEventListener("submit", function(event) {
+        const localToday = new Date(
 
-    const whats_app = document.getElementById("whats_app").value.trim();
+            today.getTime() -
 
-    if (!otpVerified || whats_app !== otpRequestedwhats_app) {
-        event.preventDefault();
-        alert("Please verify your whats_app number.");
-        return;
-    }
+            today.getTimezoneOffset() * 60000
 
-    if (!pickupInput.value || !dropInput.value ||
-        dropInput.value < pickupInput.value) {
+        ).toISOString().split("T")[0];
 
-        event.preventDefault();
-        alert("Please select valid pickup and drop dates.");
-    }
 
-});
+        pickupDate.min = localToday;
 
-// CLOSE POPUP OUTSIDE
-document.getElementById("busPopup").addEventListener("click", function(event) {
-    if (event.target === this) {
-        closebusPopup();
-    }
-});
 
-// ESCAPE KEY
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closebusPopup();
-    }
-});
+        /* MOBILE NUMBER VALIDATION */
 
-</script>
+        mobileInput.addEventListener("input", function () {
+
+            this.value = this.value
+
+                .replace(/[^0-9]/g, "")
+
+                .slice(0, 10);
+
+        });
+
+
+        /* PINCODE VALIDATION */
+
+        pinInput.addEventListener("input", function () {
+
+            this.value = this.value
+
+                .replace(/[^0-9]/g, "")
+
+                .slice(0, 6);
+
+        });
+
+
+        /* FINAL BOOKING VALIDATION */
+
+        bookingForm.addEventListener("submit", function (event) {
+
+
+            // Selected bus validation
+
+            if (!selectedbusId.value) {
+
+                event.preventDefault();
+
+                alert("Please select a bus.");
+
+                backTobuss();
+
+                return;
+
+            }
+
+
+            // Mobile number validation
+
+            if (!/^[6-9][0-9]{9}$/.test(mobileInput.value)) {
+
+                event.preventDefault();
+
+                alert("Enter a valid 10-digit mobile number.");
+
+                mobileInput.focus();
+
+                return;
+
+            }
+
+
+            // Pickup date validation
+
+            if (!pickupDate.value) {
+
+                event.preventDefault();
+
+                alert("Please select pickup date.");
+
+                pickupDate.focus();
+
+                return;
+
+            }
+
+
+            if (pickupDate.value < localToday) {
+
+                event.preventDefault();
+
+                alert("Pickup date cannot be in the past.");
+
+                pickupDate.focus();
+
+                return;
+
+            }
+
+
+            // Pincode validation
+
+            if (!/^[0-9]{6}$/.test(pinInput.value)) {
+
+                event.preventDefault();
+
+                alert("Enter a valid 6-digit pincode.");
+
+                pinInput.focus();
+
+                return;
+
+            }
+
+
+            // Prevent duplicate booking submissions
+
+            submitButton.disabled = true;
+
+            submitButton.textContent = "Submitting Booking...";
+
+        });
+
+
+        /* DJANGO FORM ERROR HANDLING */
+
+        /*
+            No Django if or endif tags inside JavaScript.
+
+            The error status is received from the
+            registrationPage data-has-errors attribute.
+        */
+
+        if (registrationPage.dataset.hasErrors === "true") {
+
+            showRegistration();
+
+            const previousbusId = selectedbusId.value;
+
+            const busButtons =
+                document.querySelectorAll(".select-btn");
+
+            busButtons.forEach(function (button) {
+
+                if (button.dataset.busId === previousbusId) {
+
+                    selectedbusNumber.value =
+                        button.dataset.number || "";
+
+                }
+
+            });
+
+        }
+
+
+        /* RESET BUTTON WHEN RETURNING TO PAGE */
+
+        window.addEventListener("pageshow", function () {
+
+            submitButton.disabled = false;
+
+            submitButton.textContent = "Submit Booking";
+
+        });
+
+    </script>
 
 </body>
+
 </html>

@@ -1,0 +1,355 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TravelGo | Booking Confirmation</title>
+
+  
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">TravelGo.</div>
+
+        <a href="/">🏠 Home</a>
+
+    </header>
+
+
+    <main>
+
+        <div class="confirmation-container">
+
+            {% if booking_data %}
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div class="success-section">
+
+                <div class="success-icon">
+
+                    <div class="check-icon">
+                        ✓
+                    </div>
+
+                </div>
+
+                <h1>Booking Confirmed!</h1>
+
+                <p>
+                    Thank you for choosing TravelGo.
+                    Your car booking has been successfully completed.
+                </p>
+
+            </div>
+
+
+            <!-- BOOKING STATUS -->
+
+            <div class="booking-status">
+
+                <h3>Booking Information</h3>
+
+                <span class="status-badge">
+                    ✓ Confirmed
+                </span>
+
+            </div>
+
+
+            <!-- BOOKING ID -->
+
+            <div class="booking-id">
+
+                <span>Booking Reference ID</span>
+
+                <strong>
+                    {{ booking_data.booking_id }}
+                </strong>
+
+            </div>
+
+
+            <!-- SELECTED CAR -->
+
+            <div class="car-information">
+
+                <div class="car-icon">
+                    🚘
+                </div>
+
+                <div>
+
+                    <h3>
+                        {{ booking_data.car_company }}
+                    </h3>
+
+                    <p>
+                        Registration Number:
+                        {{ booking_data.car_number }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER DETAILS -->
+
+            <section class="details-section">
+
+                <h2 class="section-title">
+                    👤 Customer Details
+                </h2>
+
+                <div class="details-grid">
+
+                    <!-- FULL NAME -->
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Full Name
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.Full_Name }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- MOBILE NUMBER -->
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Mobile Number
+                        </span>
+
+                        <div class="detail-value">
+                            +91 {{ booking_data.Mobile_Number }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="detail-box full">
+
+                        <span class="detail-label">
+                            Email Address
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.Gmail_Address }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PICKUP INFORMATION -->
+
+            <section class="details-section">
+
+                <h2 class="section-title">
+                    📍 Pickup Details
+                </h2>
+
+                <div class="details-grid">
+
+                    <!-- PICKUP DATE -->
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Pickup Date
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.Pickup_Date }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- PICKUP LANDMARK -->
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Pickup Landmark
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.Landmark }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- VILLAGE / CITY -->
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Village / City
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.Village_City }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- PINCODE -->
+
+                    <div class="detail-box">
+
+                        <span class="detail-label">
+                            Pincode
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.PIN_Code }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- STATE -->
+
+                    <div class="detail-box full">
+
+                        <span class="detail-label">
+                            State
+                        </span>
+
+                        <div class="detail-value">
+                            {{ booking_data.State }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMPLETE PICKUP ADDRESS -->
+
+                    <div class="detail-box full">
+
+                        <span class="detail-label">
+                            Complete Pickup Address
+                        </span>
+
+                        <div class="detail-value">
+
+                            {{ booking_data.Landmark }},
+
+                            {{ booking_data.Village_City }},
+
+                            {{ booking_data.State }} -
+
+                            {{ booking_data.PIN_Code }}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- INFORMATION MESSAGE -->
+
+            <div class="info-message">
+
+                <strong>Important Information</strong>
+
+                <p>
+                    Your booking has been received successfully.
+                    Please keep your booking reference ID and
+                    contact details for future reference.
+                </p>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="button-group">
+
+                <a href="/" class="home-btn">
+
+                    🏠 Back to Home
+
+                </a>
+
+                <button type="button"
+                        class="print-btn"
+                        onclick="window.print()">
+
+                    Print Booking Details
+
+                </button>
+
+            </div>
+
+
+            {% else %}
+
+            <!-- NO BOOKING DATA -->
+
+            <div class="empty-booking">
+
+                <h2>No Booking Details Found</h2>
+
+                <p>
+                    Please complete your car booking first.
+                </p>
+
+                <a href="/" class="home-btn">
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        &copy; 2026 TravelGo |
+        Your Journey, Our Responsibility
+
+    </footer>
+
+</body>
+
+</html>
