@@ -26,9 +26,6 @@ urlpatterns = [
     path("bus/", views.bus, name="bus"),
     path("minibus/", views.minibus, name="minibus"),
 
-    path("generate_otp/", views.generate_otp, name="generate_otp"),
-
-    path("verify_otp/", views.verify_otp, name="verify_otp"),
 
     path("Car_Booking/", views.Car_Booking, name="Car_Booking"),
 
