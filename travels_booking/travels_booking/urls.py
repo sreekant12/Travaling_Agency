@@ -32,6 +32,7 @@ urlpatterns = [
     path("Bus_Booking/", views.Bus_Booking, name="Bus_Booking"),
 
     path("MiniBus_Booking/", views.MiniBus_Booking, name="MiniBus_Booking"),
+    path("bookingconfirmation/", views.bookingconfirmation, name="bookingconfirmation"),
     
 
 ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

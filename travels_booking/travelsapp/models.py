@@ -78,7 +78,7 @@ class Travel_Minibus(models.Model):
 class Car_Booking(models.Model):
     booking_id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     Full_Name=models.CharField(max_length=45)
-    Mobile_Number=models.CharField(max_length=10,unique=True)
+    Mobile_Number=models.CharField(max_length=10)
     Gmail_Address=models.CharField(max_length=50)
     Pickup_Date=models.DateField()
     Landmark=models.CharField()
@@ -92,7 +92,7 @@ class Car_Booking(models.Model):
 class Bus_Booking(models.Model):
     booking_id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     Full_Name=models.CharField(max_length=45)
-    Mobile_Number=models.CharField(max_length=10,unique=True)
+    Mobile_Number=models.CharField(max_length=10)
     Gmail_Address=models.CharField(max_length=50)
     Pickup_Date=models.DateField()
     Landmark=models.CharField()
@@ -105,7 +105,7 @@ class Bus_Booking(models.Model):
 class MiniBus_Booking(models.Model):
     booking_id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     Full_Name=models.CharField(max_length=45)
-    Mobile_Number=models.CharField(max_length=10,unique=True)
+    Mobile_Number=models.CharField(max_length=10)
     Gmail_Address=models.CharField(max_length=50)
     Pickup_Date=models.DateField()
     Landmark=models.CharField()
