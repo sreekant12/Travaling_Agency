@@ -99,7 +99,7 @@ class Bus_Booking(models.Model):
     Village_City=models.CharField() 
     PIN_Code=models.CharField()
     State=models.CharField()
-    car=models.ForeignKey(Travel_car,on_delete=models.SET_NULL,blank=True,null=True)
+    bus=models.ForeignKey(Travel_bus,on_delete=models.SET_NULL,blank=True,null=True)
 
 
 class MiniBus_Booking(models.Model):
@@ -112,5 +112,5 @@ class MiniBus_Booking(models.Model):
     Village_City=models.CharField() 
     PIN_Code=models.CharField()
     State=models.CharField()
-    car=models.ForeignKey(Travel_car,on_delete=models.SET_NULL,blank=True,null=True)
+    minibus=models.ForeignKey(Travel_Minibus,on_delete=models.SET_NULL,blank=True,null=True)
     

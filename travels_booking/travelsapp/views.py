@@ -42,7 +42,7 @@ def Bus_Booking(request):
         if form.is_valid():
             form.save(commit=True)
             return redirect('home')
-        return render(request,"car.html",context={"form":form})
+        return render(request,"bus.html",context={"form":form})
 
 def MiniBus_Booking(request):
     form=MiniBus_Booking_form()
@@ -51,6 +51,8 @@ def MiniBus_Booking(request):
         if form.is_valid():
             form.save(commit=True)
             return redirect('home')
-        return render(request,"car.html",context={"form":form})
+        return render(request,"minibus.html",context={"form":form})
+
+    
 
  
